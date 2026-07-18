@@ -99,7 +99,10 @@ userSchema.index({ email: 1 }, { unique: true });
 userSchema.index({ googleId: 1 }, { unique: true, sparse: true });
 userSchema.index({ role: 1 });
 
-userSchema.pre("save", async function preSave(next) {
+// Must run on "validate", not "save": schema validation (including the `minlength: 60`
+// check meant for the bcrypt hash) runs before "save" hooks, so hashing here would be
+// too late to satisfy it — a plaintext password would fail minlength validation first.
+userSchema.pre("validate", async function preValidate(next) {
   if (!this.isModified("password") || !this.password) {
     next();
     return;

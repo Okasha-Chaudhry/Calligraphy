@@ -122,7 +122,7 @@ export async function registerUser(input: RegisterInput, meta: RequestMeta): Pro
 }
 
 export async function loginUser(input: LoginInput, meta: RequestMeta): Promise<SessionResult> {
-  const user = await User.findOne({ email: input.email }).select("+password");
+  const user = await User.findOne({ email: input.email }).select("+password +refreshTokens");
   if (!user || !user.password || !(await user.comparePassword(input.password))) {
     throw new AppError("UNAUTHORIZED", "Invalid email or password");
   }
@@ -153,7 +153,9 @@ export async function googleLogin(input: GoogleLoginInput, meta: RequestMeta): P
     throw new AppError("UNAUTHORIZED", "Invalid Google credential");
   }
 
-  let user = await User.findOne({ $or: [{ googleId: payload.sub }, { email: payload.email.toLowerCase() }] });
+  let user = await User.findOne({ $or: [{ googleId: payload.sub }, { email: payload.email.toLowerCase() }] }).select(
+    "+refreshTokens"
+  );
 
   if (!user) {
     user = await User.create({
