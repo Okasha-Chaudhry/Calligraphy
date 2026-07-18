@@ -1,4 +1,4 @@
-import { Schema, model, type HydratedDocument, type Model } from "mongoose";
+import { Schema, model, Types, type HydratedDocument, type Model } from "mongoose";
 import bcrypt from "bcryptjs";
 import { addressSchema, type AddressSubdocument } from "./shared/address.schema.js";
 
@@ -21,7 +21,7 @@ export interface UserAttrs {
   avatar?: { url: string; publicId: string };
   role: UserRole;
   phone?: string;
-  addresses: AddressSubdocument[];
+  addresses: Types.DocumentArray<AddressSubdocument>;
   isEmailVerified: boolean;
   emailVerification?: { tokenHash: string; expiresAt: Date };
   passwordReset?: { tokenHash: string; expiresAt: Date };

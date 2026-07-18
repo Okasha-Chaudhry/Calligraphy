@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { Schema, type Types } from "mongoose";
 
 /**
  * Embedded subdocument only — never registered as its own model. Used by
@@ -7,6 +7,7 @@ import { Schema } from "mongoose";
  * See docs/DATABASE_SCHEMA.md.
  */
 export interface AddressSubdocument {
+  _id?: Types.ObjectId;
   label?: string;
   fullName: string;
   phone: string;

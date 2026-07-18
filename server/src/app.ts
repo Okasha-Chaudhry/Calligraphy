@@ -12,6 +12,7 @@ import { env } from "./config/env.js";
 import { logger } from "./lib/logger.js";
 import { healthRouter } from "./modules/health/health.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { usersRouter } from "./modules/users/users.routes.js";
 import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
@@ -46,6 +47,7 @@ export function createApp(): Express {
 
   app.use("/api/v1/health", healthRouter);
   app.use("/api/v1/auth", authRouter);
+  app.use("/api/v1/users", usersRouter);
 
   // Remaining feature routers (products, orders, ...) mount here in subsequent Phase 1+ work.
 
