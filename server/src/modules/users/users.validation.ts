@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { passwordSchema } from "../auth/auth.validation.js";
-
-const objectIdSchema = z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid id");
+import { idParamSchema } from "../../utils/objectId.js";
 
 export const updateProfileSchema = z.object({
   firstName: z.string().trim().min(1, "First name is required").max(80).optional(),
@@ -49,8 +48,8 @@ export type AddressInput = z.infer<typeof addressSchema>;
 export const updateAddressSchema = addressSchema.partial();
 export type UpdateAddressInput = z.infer<typeof updateAddressSchema>;
 
-export const addressParamsSchema = z.object({ id: objectIdSchema });
-export const notificationParamsSchema = z.object({ id: objectIdSchema });
+export const addressParamsSchema = idParamSchema();
+export const notificationParamsSchema = idParamSchema();
 
 export const listNotificationsQuerySchema = z.object({
   page: z.coerce.number().int().positive().default(1),

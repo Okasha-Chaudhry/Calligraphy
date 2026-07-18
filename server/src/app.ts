@@ -13,6 +13,10 @@ import { logger } from "./lib/logger.js";
 import { healthRouter } from "./modules/health/health.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { usersRouter } from "./modules/users/users.routes.js";
+import { categoriesRouter } from "./modules/categories/categories.routes.js";
+import { collectionsRouter } from "./modules/collections/collections.routes.js";
+import { tagsRouter } from "./modules/tags/tags.routes.js";
+import { productsRouter } from "./modules/products/products.routes.js";
 import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
@@ -48,8 +52,12 @@ export function createApp(): Express {
   app.use("/api/v1/health", healthRouter);
   app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/users", usersRouter);
+  app.use("/api/v1/categories", categoriesRouter);
+  app.use("/api/v1/collections", collectionsRouter);
+  app.use("/api/v1/tags", tagsRouter);
+  app.use("/api/v1/products", productsRouter);
 
-  // Remaining feature routers (products, orders, ...) mount here in subsequent Phase 1+ work.
+  // Remaining feature routers (cart, orders, payments, ...) mount here in subsequent Phase 1+ work.
 
   app.use(notFound);
   app.use(errorHandler);

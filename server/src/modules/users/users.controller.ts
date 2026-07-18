@@ -1,5 +1,6 @@
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import { AppError } from "../../utils/AppError.js";
+import { requireParam } from "../../utils/params.js";
 import { getUserById, serializeUser } from "../auth/auth.service.js";
 import {
   addAddress,
@@ -17,14 +18,6 @@ import {
 function requireUserId(req: { user?: { sub: string } }): string {
   if (!req.user) throw new AppError("UNAUTHORIZED", "Authentication required");
   return req.user.sub;
-}
-
-// `validate({ params: ... })` guarantees `:id` is present and well-formed by the time a
-// handler runs, but Express's ParamsDictionary type doesn't know that.
-function requireParam(req: { params: Record<string, string | undefined> }, name: string): string {
-  const value = req.params[name];
-  if (!value) throw new AppError("VALIDATION_ERROR", `Missing required param: ${name}`);
-  return value;
 }
 
 export const getMe = asyncHandler(async (req, res) => {
