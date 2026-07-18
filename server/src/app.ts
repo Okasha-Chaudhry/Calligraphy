@@ -11,6 +11,7 @@ import { pinoHttp } from "pino-http";
 import { env } from "./config/env.js";
 import { logger } from "./lib/logger.js";
 import { healthRouter } from "./modules/health/health.routes.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
@@ -44,8 +45,9 @@ export function createApp(): Express {
   app.use("/api", globalLimiter);
 
   app.use("/api/v1/health", healthRouter);
+  app.use("/api/v1/auth", authRouter);
 
-  // Feature routers (auth, products, orders, ...) mount here starting Phase 1.
+  // Remaining feature routers (products, orders, ...) mount here in subsequent Phase 1+ work.
 
   app.use(notFound);
   app.use(errorHandler);

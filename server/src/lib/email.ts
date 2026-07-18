@@ -38,7 +38,7 @@ export async function sendEmail(input: SendEmailInput): Promise<void> {
 
   if (!client) {
     logger.warn({ to: input.to, subject: input.subject }, "SMTP not configured — logging email instead of sending");
-    logger.info(input.html, "Email body (dev mode)");
+    logger.info({ html: input.html }, "Email body (dev mode)");
     return;
   }
 

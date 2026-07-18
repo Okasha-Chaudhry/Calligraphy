@@ -26,9 +26,22 @@ export function verifyAccessToken(token: string): AccessTokenPayload {
  * persisted (User.refreshTokens[].tokenHash), so a database leak doesn't hand out
  * usable sessions. JWT_REFRESH_SECRET is folded in as an HMAC key purely so the hash
  * can't be brute-forced offline even though the raw token is high-entropy already.
+ *
+ * The user id is embedded as a plaintext prefix (not secret — it's already visible to
+ * an authenticated client) so `POST /auth/refresh` can look up the owning user directly
+ * instead of scanning every user's refreshTokens[] for a hash match.
  */
-export function generateRefreshToken(): string {
-  return crypto.randomBytes(48).toString("hex");
+export function generateRefreshToken(userId: string): string {
+  return `${userId}.${crypto.randomBytes(48).toString("hex")}`;
+}
+
+export function parseRefreshToken(rawToken: string): { userId: string; secret: string } | null {
+  const separatorIndex = rawToken.indexOf(".");
+  if (separatorIndex === -1) return null;
+  return {
+    userId: rawToken.slice(0, separatorIndex),
+    secret: rawToken.slice(separatorIndex + 1),
+  };
 }
 
 export function hashRefreshToken(rawToken: string): string {
@@ -49,8 +62,11 @@ export function refreshCookieOptions(): CookieOptions {
   };
 }
 
+export function hashOpaqueToken(rawToken: string): string {
+  return crypto.createHash("sha256").update(rawToken).digest("hex");
+}
+
 export function generateOpaqueToken(): { raw: string; hash: string } {
   const raw = crypto.randomBytes(32).toString("hex");
-  const hash = crypto.createHash("sha256").update(raw).digest("hex");
-  return { raw, hash };
+  return { raw, hash: hashOpaqueToken(raw) };
 }
