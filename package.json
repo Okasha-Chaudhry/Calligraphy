@@ -1,0 +1,30 @@
+{
+  "name": "atelier-noir",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Atelier Noir — premium handmade calligraphy art e-commerce platform",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev:client": "npm run dev --workspace=client",
+    "dev:server": "npm run dev --workspace=server",
+    "build:client": "npm run build --workspace=client",
+    "build:server": "npm run build --workspace=server",
+    "build": "npm run build:server && npm run build:client",
+    "lint": "npm run lint --workspace=client && npm run lint --workspace=server",
+    "test": "npm run test --workspace=client && npm run test --workspace=server",
+    "seed": "npm run seed --workspace=server"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "overrides": {
+    "uuid": "^11.1.1",
+    "gaxios": {
+      "uuid": "^11.1.1"
+    }
+  }
+}

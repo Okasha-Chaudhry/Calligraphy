@@ -1,0 +1,54 @@
+import express, { type Express } from "express";
+import helmet from "helmet";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import compression from "compression";
+import mongoSanitize from "express-mongo-sanitize";
+import hpp from "hpp";
+import { rateLimit } from "express-rate-limit";
+import { pinoHttp } from "pino-http";
+
+import { env } from "./config/env.js";
+import { logger } from "./lib/logger.js";
+import { healthRouter } from "./modules/health/health.routes.js";
+import { notFound } from "./middlewares/notFound.js";
+import { errorHandler } from "./middlewares/errorHandler.js";
+
+export function createApp(): Express {
+  const app = express();
+
+  app.disable("x-powered-by");
+  app.set("trust proxy", 1);
+
+  app.use(helmet());
+  app.use(
+    cors({
+      origin: env.CLIENT_URL,
+      credentials: true,
+    })
+  );
+  app.use(express.json({ limit: "1mb" }));
+  app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+  app.use(cookieParser());
+  app.use(mongoSanitize());
+  app.use(hpp());
+  app.use(compression());
+  app.use(pinoHttp({ logger, autoLogging: env.NODE_ENV !== "test" }));
+
+  const globalLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 300,
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
+  app.use("/api", globalLimiter);
+
+  app.use("/api/v1/health", healthRouter);
+
+  // Feature routers (auth, products, orders, ...) mount here starting Phase 1.
+
+  app.use(notFound);
+  app.use(errorHandler);
+
+  return app;
+}

@@ -1,0 +1,99 @@
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/400-italic.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-canvas: #fbf9f5;
+    --color-surface: #f7f3ec;
+    --color-surface-raised: #ffffff;
+    --color-ink: #1c1a16;
+    --color-ink-muted: #6f6759;
+    --color-ink-faint: #a79e8d;
+    --color-border: #e4ddcf;
+    --color-border-strong: #d2c8b4;
+    --color-gold: #b08d3f;
+    --color-gold-hover: #96762f;
+    --color-gold-tint: #efe3c4;
+    --color-gold-line: #d8c48e;
+    --color-success: #4c7a5e;
+    --color-warning: #b4842e;
+    --color-danger: #a6432f;
+  }
+
+  :root[data-theme="dark"] {
+    --color-canvas: #0e0d0b;
+    --color-surface: #161512;
+    --color-surface-raised: #1e1c18;
+    --color-ink: #f3efe6;
+    --color-ink-muted: #a79e8d;
+    --color-ink-faint: #6f6759;
+    --color-border: #2a2823;
+    --color-border-strong: #3a362e;
+    --color-gold: #d4b461;
+    --color-gold-hover: #e5c87e;
+    --color-gold-tint: #332c1c;
+    --color-gold-line: #57492a;
+    --color-success: #6fa383;
+    --color-warning: #d4a24e;
+    --color-danger: #c4614a;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-canvas: #0e0d0b;
+      --color-surface: #161512;
+      --color-surface-raised: #1e1c18;
+      --color-ink: #f3efe6;
+      --color-ink-muted: #a79e8d;
+      --color-ink-faint: #6f6759;
+      --color-border: #2a2823;
+      --color-border-strong: #3a362e;
+      --color-gold: #d4b461;
+      --color-gold-hover: #e5c87e;
+      --color-gold-tint: #332c1c;
+      --color-gold-line: #57492a;
+      --color-success: #6fa383;
+      --color-warning: #d4a24e;
+      --color-danger: #c4614a;
+    }
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
