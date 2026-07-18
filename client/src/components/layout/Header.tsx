@@ -1,0 +1,52 @@
+import { Link, useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { logoutRequest } from "@/features/auth/api/auth.api";
+import { useAuthStore } from "@/features/auth/store/authStore";
+
+export function Header() {
+  const navigate = useNavigate();
+  const { status, user, clear } = useAuthStore();
+
+  const handleLogout = async () => {
+    await logoutRequest().catch(() => undefined);
+    clear();
+    navigate("/", { replace: true });
+  };
+
+  return (
+    <header className="border-b border-border bg-canvas">
+      <div className="container flex h-20 items-center justify-between">
+        <Link to="/" className="font-mono text-label uppercase tracking-[0.2em] text-ink">
+          Atelier Noir
+        </Link>
+
+        <nav className="flex items-center gap-4">
+          {status === "loading" && <span className="text-body-sm text-ink-faint">Loading…</span>}
+
+          {status === "authenticated" && user && (
+            <>
+              <span className="text-body-sm text-ink-muted">
+                Hi, {user.firstName}
+                {!user.isEmailVerified && <span className="ml-2 text-warning">(unverified)</span>}
+              </span>
+              <Button variant="outline" size="sm" onClick={handleLogout}>
+                Log out
+              </Button>
+            </>
+          )}
+
+          {status === "guest" && (
+            <>
+              <Link to="/login" className="font-mono text-label uppercase text-ink-muted hover:text-gold">
+                Sign in
+              </Link>
+              <Button variant="gold" size="sm" onClick={() => navigate("/register")}>
+                Create account
+              </Button>
+            </>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
+}
