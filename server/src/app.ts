@@ -17,6 +17,11 @@ import { categoriesRouter } from "./modules/categories/categories.routes.js";
 import { collectionsRouter } from "./modules/collections/collections.routes.js";
 import { tagsRouter } from "./modules/tags/tags.routes.js";
 import { productsRouter } from "./modules/products/products.routes.js";
+import { cartRouter } from "./modules/cart/cart.routes.js";
+import { couponsRouter } from "./modules/coupons/coupons.routes.js";
+import { couponsAdminRouter } from "./modules/coupons/coupons.admin.routes.js";
+import { ordersRouter } from "./modules/orders/orders.routes.js";
+import { ordersAdminRouter } from "./modules/orders/orders.admin.routes.js";
 import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
@@ -56,8 +61,14 @@ export function createApp(): Express {
   app.use("/api/v1/collections", collectionsRouter);
   app.use("/api/v1/tags", tagsRouter);
   app.use("/api/v1/products", productsRouter);
+  app.use("/api/v1/cart", cartRouter);
+  app.use("/api/v1/coupons", couponsRouter);
+  app.use("/api/v1/admin/coupons", couponsAdminRouter);
+  app.use("/api/v1/orders", ordersRouter);
+  app.use("/api/v1/admin/orders", ordersAdminRouter);
 
-  // Remaining feature routers (cart, orders, payments, ...) mount here in subsequent Phase 1+ work.
+  // Remaining feature routers (payments/Stripe, reviews, gift cards, blog, custom
+  // orders, uploads, admin analytics, settings, contact) mount here in later Phase 1+ work.
 
   app.use(notFound);
   app.use(errorHandler);

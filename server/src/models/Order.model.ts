@@ -5,7 +5,10 @@ const orderItemSchema = new Schema(
   {
     product: { type: Schema.Types.ObjectId, ref: "Product", required: true },
     name: { type: String, required: true },
-    image: { type: String, required: true },
+    // Not `required`: a snapshot of the product's thumbnail at order time, but a product
+    // can legitimately have zero images (Mongoose also treats "" as failing `required`
+    // for strings, which an imageless product would always hit).
+    image: { type: String, default: "" },
     sku: { type: String, required: true },
     selectedOptions: { type: Map, of: String, default: {} },
     unitPrice: { type: Number, required: true, min: 0 },
