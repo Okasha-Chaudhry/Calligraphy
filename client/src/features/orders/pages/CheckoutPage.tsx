@@ -11,8 +11,10 @@ import { useAuthStore } from "@/features/auth/store/authStore";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import { useValidatedCart } from "@/features/cart/hooks/useValidatedCart";
 import { validateCoupon, type CouponApplication } from "@/features/coupons/api/coupons.api";
-import { createOrder } from "../api/orders.api";
+import { createOrder, type Order } from "../api/orders.api";
+import { createPaymentIntent } from "../api/payments.api";
 import { AddressFields } from "../components/AddressFields";
+import { StripePaymentStep } from "../components/StripePaymentStep";
 import { checkoutFormSchema, type CheckoutFormValues } from "../validation/checkout.schemas";
 
 export default function CheckoutPage() {
@@ -28,6 +30,8 @@ export default function CheckoutPage() {
   const [couponChecking, setCouponChecking] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const [pendingOrder, setPendingOrder] = useState<Order | null>(null);
+  const [clientSecret, setClientSecret] = useState<string | null>(null);
 
   const {
     register,
@@ -82,12 +86,29 @@ export default function CheckoutPage() {
         customerNote: values.customerNote || undefined,
       });
       setOrderPlaced(true);
-      clearCart();
-      navigate("/order-confirmation", { replace: true, state: { order } });
+      const { clientSecret: secret } = await createPaymentIntent(order._id);
+      setPendingOrder(order);
+      setClientSecret(secret);
     } catch (err) {
       setSubmitError(getApiError(err)?.message ?? "Something went wrong placing your order. Please try again.");
     }
   });
+
+  function handlePaymentSuccess() {
+    clearCart();
+    navigate("/order-confirmation", { replace: true, state: { order: pendingOrder } });
+  }
+
+  if (pendingOrder && clientSecret) {
+    return (
+      <main className="container py-section-y-mobile lg:py-section-y-desktop">
+        <h1 className="font-display text-display-2 text-ink">Checkout</h1>
+        <div className="mt-10">
+          <StripePaymentStep clientSecret={clientSecret} order={pendingOrder} onSuccess={handlePaymentSuccess} />
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="container py-section-y-mobile lg:py-section-y-desktop">
