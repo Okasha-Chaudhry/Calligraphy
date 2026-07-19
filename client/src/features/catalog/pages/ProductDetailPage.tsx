@@ -9,6 +9,7 @@ import { RevealGroup } from "@/components/motion/RevealGroup";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import { useProduct, useRelatedProducts } from "../hooks/useCatalog";
 import { ProductCard } from "../components/ProductCard";
+import { ProductReviews } from "../components/ProductReviews";
 import type { Product } from "../types";
 
 function resolveSelection(product: Product, selected: Record<string, string>) {
@@ -193,6 +194,8 @@ export default function ProductDetailPage() {
           </RevealGroup>
         </section>
       )}
+
+      <ProductReviews slug={product.slug} ratingsAverage={product.ratingsAverage} ratingsCount={product.ratingsCount} />
     </main>
   );
 }
