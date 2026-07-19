@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/motion/Reveal";
+import { RevealGroup } from "@/components/motion/RevealGroup";
 import { useCategories, useCollections, useProducts } from "../hooks/useCatalog";
 import { ProductCard } from "../components/ProductCard";
 
@@ -41,9 +43,11 @@ export default function ProductListPage() {
 
   return (
     <main className="container py-section-y-mobile lg:py-section-y-desktop">
-      <h1 className="font-display text-display-2 text-ink">Shop the Gallery</h1>
+      <Reveal>
+        <h1 className="font-display text-display-2 text-ink">Shop the Gallery</h1>
+      </Reveal>
 
-      <div className="mt-8 flex flex-wrap items-center gap-4 border-b border-border pb-6">
+      <Reveal delay={0.08} className="mt-8 flex flex-wrap items-center gap-4 border-b border-border pb-6">
         <form onSubmit={handleSearchSubmit} className="flex-1 min-w-[200px]">
           <input
             type="search"
@@ -92,7 +96,7 @@ export default function ProductListPage() {
             </option>
           ))}
         </select>
-      </div>
+      </Reveal>
 
       {isLoading && <p className="mt-12 text-body text-ink-muted">Loading…</p>}
       {isError && <p className="mt-12 text-body text-danger">Couldn&apos;t load products. Please try again.</p>}
@@ -100,11 +104,11 @@ export default function ProductListPage() {
 
       {data && data.items.length > 0 && (
         <>
-          <div className="mt-10 grid grid-cols-2 gap-card-gap sm:grid-cols-3 lg:grid-cols-4">
+          <RevealGroup className="mt-10 grid grid-cols-2 gap-card-gap sm:grid-cols-3 lg:grid-cols-4">
             {data.items.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
-          </div>
+          </RevealGroup>
 
           {totalPages > 1 && (
             <div className="mt-12 flex items-center justify-center gap-4">

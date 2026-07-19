@@ -33,7 +33,7 @@ export default function VerifyEmailPage() {
     return (
       <AuthLayout title="Email verified" subtitle="Your account is fully confirmed.">
         <Link to="/" className="font-mono text-label uppercase text-gold hover:text-gold-hover">
-          Continue to Atelier Noir
+          Continue to Khadija
         </Link>
       </AuthLayout>
     );

@@ -1,8 +1,8 @@
 {
-  "name": "atelier-noir",
+  "name": "khadija",
   "private": true,
   "version": "0.1.0",
-  "description": "Atelier Noir — premium handmade calligraphy art e-commerce platform",
+  "description": "Khadija — premium handmade calligraphy art e-commerce platform",
   "workspaces": [
     "client",
     "server"

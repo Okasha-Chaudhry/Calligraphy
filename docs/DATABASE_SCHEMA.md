@@ -1,4 +1,4 @@
-# Database Schema — Atelier Noir
+# Database Schema — Khadija
 
 MongoDB via Mongoose. This document is the contract for the models built in Phase 1
 (`server/src/models/*.ts`). Field shapes are given as TypeScript interfaces; the actual

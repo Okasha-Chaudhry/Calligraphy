@@ -1,6 +1,7 @@
 import { forwardRef, useId, useState, type InputHTMLAttributes } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { EASE_PREMIUM } from "@/lib/motion";
 
 export interface FloatingInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "placeholder"> {
   label: string;
@@ -50,7 +51,7 @@ export const FloatingInput = forwardRef<HTMLInputElement, FloatingInputProps>(
             htmlFor={inputId}
             initial={false}
             animate={floated ? { y: 0, scale: 0.82 } : { y: 22, scale: 1 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.22, ease: EASE_PREMIUM }}
             style={{ originX: 0 }}
             className={cn(
               "pointer-events-none absolute left-0 top-0 font-mono uppercase tracking-[0.12em]",

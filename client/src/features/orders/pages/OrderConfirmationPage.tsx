@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { formatMoney } from "@/lib/money";
+import { Reveal } from "@/components/motion/Reveal";
 import type { Order } from "../api/orders.api";
 
 export default function OrderConfirmationPage() {
@@ -23,16 +24,16 @@ export default function OrderConfirmationPage() {
 
   return (
     <main className="container py-section-y-mobile lg:py-section-y-desktop">
-      <div className="mx-auto max-w-2xl text-center">
+      <Reveal className="mx-auto max-w-2xl text-center">
         <p className="font-mono text-label uppercase text-gold">Thank you</p>
         <h1 className="mt-2 font-display text-display-2 text-ink">Your order is in</h1>
         <p className="mt-4 text-body text-ink-muted">
           Order <span className="font-mono text-ink">{order.orderNumber}</span> has been received and is{" "}
           {order.payment.status === "paid" ? "paid" : "awaiting payment confirmation"}.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="mx-auto mt-12 max-w-2xl rounded-lg bg-surface p-8 shadow-xs">
+      <Reveal delay={0.1} className="mx-auto mt-12 max-w-2xl rounded-lg bg-surface p-8 shadow-xs">
         <h2 className="font-display text-heading-2 text-ink">Items</h2>
         <div className="mt-4 space-y-2">
           {order.items.map((item, index) => (
@@ -69,7 +70,7 @@ export default function OrderConfirmationPage() {
             <span>{formatMoney(order.pricing.total, order.pricing.currency)}</span>
           </div>
         </div>
-      </div>
+      </Reveal>
 
       <div className="mt-10 text-center">
         <Link to="/products" className="font-mono text-label uppercase text-gold hover:text-gold-hover">

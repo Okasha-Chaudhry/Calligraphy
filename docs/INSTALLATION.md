@@ -56,7 +56,7 @@ Once Phase 1 models and the seed script exist:
 ```bash
 npm run seed
 ```
-Populates MongoDB with the placeholder "Atelier Noir" catalog (categories, collections,
+Populates MongoDB with the placeholder "Khadija" catalog (categories, collections,
 products, an admin user) — see `server/src/scripts/seed.ts` when it lands.
 
 ## Deployment

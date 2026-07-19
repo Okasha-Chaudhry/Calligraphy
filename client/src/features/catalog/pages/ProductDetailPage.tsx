@@ -1,7 +1,11 @@
 import { useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { formatMoney } from "@/lib/money";
+import { DURATION, EASE_PREMIUM } from "@/lib/motion";
+import { Reveal } from "@/components/motion/Reveal";
+import { RevealGroup } from "@/components/motion/RevealGroup";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import { useProduct, useRelatedProducts } from "../hooks/useCatalog";
 import { ProductCard } from "../components/ProductCard";
@@ -80,18 +84,31 @@ export default function ProductDetailPage() {
   return (
     <main className="container py-section-y-mobile lg:py-section-y-desktop">
       <div className="grid gap-12 lg:grid-cols-2">
-        <div className="aspect-[4/5] overflow-hidden rounded-lg bg-surface">
+        <Reveal className="aspect-[4/5] overflow-hidden rounded-lg bg-surface">
           {image ? (
             <img src={image.url} alt={image.alt || product.name} className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-body-sm text-ink-faint">No image</div>
           )}
-        </div>
+        </Reveal>
 
-        <div>
+        <Reveal delay={0.1}>
           <p className="font-mono text-label uppercase text-ink-muted">{product.productType.replace("_", " ")}</p>
           <h1 className="mt-2 font-display text-display-2 text-ink">{product.name}</h1>
-          <p className="mt-4 font-mono text-heading-2 text-gold">{formatMoney(price, product.currency)}</p>
+          <p className="mt-4 font-mono text-heading-2 text-gold">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={price}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: DURATION.fast, ease: EASE_PREMIUM }}
+                style={{ display: "inline-block" }}
+              >
+                {formatMoney(price, product.currency)}
+              </motion.span>
+            </AnimatePresence>
+          </p>
           <p className="mt-6 max-w-prose text-body text-ink-muted">{product.shortDescription}</p>
 
           {variantAxes.map(([axis, values]) => (
@@ -146,24 +163,34 @@ export default function ProductDetailPage() {
               className="w-20 rounded border border-border-strong bg-canvas px-3 py-3 text-center text-body text-ink"
             />
             <Button variant="gold" size="full" disabled={!canAdd} onClick={handleAddToCart}>
-              {!product.isActive || !inStock ? "Out of stock" : added ? "Added ✓" : "Add to cart"}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={!product.isActive || !inStock ? "out-of-stock" : added ? "added" : "add"}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: DURATION.fast }}
+                >
+                  {!product.isActive || !inStock ? "Out of stock" : added ? "Added ✓" : "Add to cart"}
+                </motion.span>
+              </AnimatePresence>
             </Button>
           </div>
 
           {product.artistNotes && (
             <p className="mt-8 max-w-prose font-editorial text-editorial italic text-ink-muted">{product.artistNotes}</p>
           )}
-        </div>
+        </Reveal>
       </div>
 
       {related && related.length > 0 && (
         <section className="mt-24">
           <h2 className="font-display text-heading-1 text-ink">You may also like</h2>
-          <div className="mt-8 grid grid-cols-2 gap-card-gap sm:grid-cols-3 lg:grid-cols-4">
+          <RevealGroup className="mt-8 grid grid-cols-2 gap-card-gap sm:grid-cols-3 lg:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}
-          </div>
+          </RevealGroup>
         </section>
       )}
     </main>

@@ -1,4 +1,4 @@
-# API Architecture — Atelier Noir
+# API Architecture — Khadija
 
 Base URL: `/api/v1`. All request/response bodies are JSON (`multipart/form-data` only
 for image upload endpoints). This document is the contract the `server/src/modules/*`

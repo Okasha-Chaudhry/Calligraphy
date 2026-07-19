@@ -6,7 +6,10 @@ export function ProductCard({ product }: { product: Product }) {
   const image = product.images[0];
 
   return (
-    <Link to={`/products/${product.slug}`} className="group block">
+    <Link
+      to={`/products/${product.slug}`}
+      className="group block transition-[transform,box-shadow] duration-base ease-premium hover:-translate-y-1 hover:shadow-md"
+    >
       <div className="aspect-[4/5] overflow-hidden rounded bg-surface shadow-xs">
         {image ? (
           <img

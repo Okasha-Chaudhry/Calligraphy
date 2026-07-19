@@ -42,7 +42,7 @@ export default function RegisterPage() {
   return (
     <AuthLayout
       title="Create your account"
-      subtitle="Join Atelier Noir to track orders and save your favorites."
+      subtitle="Join Khadija to track orders and save your favorites."
       footer={
         <>
           Already have an account?{" "}

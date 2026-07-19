@@ -1,4 +1,4 @@
-# Design System — Atelier Noir
+# Design System — Khadija
 
 This is the single source of truth for visual language. Every Tailwind token, every
 shadcn/ui theme override, and every Framer Motion/GSAP timing value used in `/client`
@@ -59,26 +59,29 @@ WCAG AA (4.5:1 body text, 3:1 large text) — verified per component, not assume
 
 | Family | Role | Weights loaded |
 |---|---|---|
-| **Playfair Display** | Hero headlines, section titles, product names on PDP | 400, 500, 600, 700 (+ italic 400) |
+| **EB Garamond** | Hero headlines, section titles, product names on PDP — classic/traditional book-serif | 400, 500, 600, 700 (+ italic 400) |
 | **Cormorant Garamond** | Editorial accents: pull quotes, artist notes, testimonials, price on hero cards | 400, 500, 600 (+ italic) |
 | **Inter** | All UI: nav, buttons, forms, body copy, table content | 400, 500, 600 |
 | **Space Grotesk** | Numeric/label content: prices in listings, SKUs, badges, uppercase eyebrow labels, nav caps | 500, 600 |
 
 ### Type scale (fluid, `clamp()`-based, 4px-aligned at rest)
 
+Scaled down ~20% from the original tokens per user feedback that headings read too large
+at every size.
+
 | Token | Size (desktop) | Size (mobile) | Family | Tracking |
 |---|---|---|---|---|
-| `display-1` | 88px / 1.02 | 44px / 1.05 | Playfair Display 600 | -0.02em |
-| `display-2` | 64px / 1.05 | 36px / 1.08 | Playfair Display 500 | -0.02em |
-| `heading-1` | 44px / 1.1 | 30px / 1.15 | Playfair Display 500 | -0.01em |
-| `heading-2` | 32px / 1.2 | 24px / 1.2 | Playfair Display 500 | -0.01em |
-| `heading-3` | 24px / 1.3 | 20px / 1.3 | Playfair Display 500 | 0 |
-| `editorial` | 22px / 1.5 | 18px / 1.5 | Cormorant Garamond 500 italic | 0 |
-| `body-lg` | 18px / 1.6 | 16px / 1.6 | Inter 400 | 0 |
-| `body` | 15px / 1.6 | 15px / 1.6 | Inter 400 | 0 |
+| `display-1` | 72px / 1.05 | 36px / 1.05 | EB Garamond 600 | -0.02em |
+| `display-2` | 52px / 1.08 | 30px / 1.08 | EB Garamond 500 | -0.02em |
+| `heading-1` | 36px / 1.15 | 24px / 1.15 | EB Garamond 500 | -0.01em |
+| `heading-2` | 26px / 1.25 | 20px / 1.25 | EB Garamond 500 | -0.01em |
+| `heading-3` | 18px / 1.35 | 18px / 1.35 | EB Garamond 500 | 0 |
+| `editorial` | 18px / 1.55 | 18px / 1.55 | Cormorant Garamond 500 italic | 0 |
+| `body-lg` | 16px / 1.6 | 16px / 1.6 | Inter 400 | 0 |
+| `body` | 14px / 1.6 | 14px / 1.6 | Inter 400 | 0 |
 | `body-sm` | 13px / 1.5 | 13px / 1.5 | Inter 400 | 0 |
 | `label` | 12px / 1.3 | 12px / 1.3 | Space Grotesk 600 | 0.12em, uppercase |
-| `numeric` | 15px / 1.4 | 15px / 1.4 | Space Grotesk 500 | 0 |
+| `numeric` | 14px / 1.4 | 14px / 1.4 | Space Grotesk 500 | 0 |
 
 Fonts are self-hosted via `@fontsource` (no third-party CDN request), subset to
 `latin` initially, loaded with `font-display: swap`.
@@ -136,7 +139,7 @@ Radii: `radius-sm 4px` (badges, inputs), `radius-md 8px` (cards, buttons),
   44px min touch target, 200ms color/transform transition.
 - **Cards**: product cards use a 4:5 image ratio, no visible border (shadow-xs only),
   reveal a thin `gold-line` rule under the title on hover. Collection cards are full-
-  bleed image with a bottom gradient scrim and Playfair title overlaid.
+  bleed image with a bottom gradient scrim and EB Garamond title overlaid.
 - **Inputs**: underline-style by default (bottom `border-strong`, no box), transitions
   to `gold` underline on focus, label animates from placeholder to floating `label`
   style on focus/filled (Framer Motion `layout` animation, not CSS-only).
@@ -147,7 +150,7 @@ Radii: `radius-sm 4px` (badges, inputs), `radius-md 8px` (cards, buttons),
   draws in on hover (not a static underline).
 - **Sidebar** (admin/user dashboard): `surface` background, active item marked with a
   2px `gold` left border + `gold-tint` background, icons at 18px.
-- **Footer**: `ink` background / `canvas` text (inverted), Playfair for the
+- **Footer**: `ink` background / `canvas` text (inverted), EB Garamond for the
   newsletter headline, generous 96px+ top padding, gold hairline top border.
 
 ## 7. Animation guidelines

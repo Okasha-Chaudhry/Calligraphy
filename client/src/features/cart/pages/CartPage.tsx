@@ -1,6 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { formatMoney } from "@/lib/money";
+import { DURATION, EASE_PREMIUM } from "@/lib/motion";
+import { Reveal } from "@/components/motion/Reveal";
 import { useCartStore } from "../store/cartStore";
 import { useValidatedCart } from "../hooks/useValidatedCart";
 
@@ -32,8 +35,15 @@ export default function CartPage() {
       {data && (
         <div className="mt-10 grid gap-12 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
-            {data.items.map((item) => (
-              <div key={`${item.productId}:${JSON.stringify(item.selectedOptions)}`} className="flex gap-4 border-b border-border pb-6">
+            <AnimatePresence initial={false}>
+              {data.items.map((item) => (
+                <motion.div
+                  key={`${item.productId}:${JSON.stringify(item.selectedOptions)}`}
+                  layout
+                  exit={{ opacity: 0, height: 0, paddingBottom: 0, marginTop: 0 }}
+                  transition={{ duration: DURATION.base, ease: EASE_PREMIUM }}
+                  className="flex gap-4 overflow-hidden border-b border-border pb-6"
+                >
                 <div className="h-24 w-20 flex-shrink-0 overflow-hidden rounded bg-surface">
                   {item.image ? (
                     <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
@@ -80,11 +90,12 @@ export default function CartPage() {
                   </div>
                 </div>
                 <p className="font-mono text-body text-ink">{formatMoney(item.subtotal)}</p>
-              </div>
-            ))}
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
 
-          <div className="rounded-lg bg-surface p-8 shadow-xs lg:col-span-1">
+          <Reveal className="rounded-lg bg-surface p-8 shadow-xs lg:col-span-1">
             <h2 className="font-display text-heading-2 text-ink">Summary</h2>
             <div className="mt-6 flex justify-between text-body text-ink-muted">
               <span>Subtotal</span>
@@ -105,7 +116,7 @@ export default function CartPage() {
             >
               Proceed to checkout
             </Button>
-          </div>
+          </Reveal>
         </div>
       )}
     </main>

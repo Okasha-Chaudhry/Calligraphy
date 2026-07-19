@@ -1,8 +1,8 @@
-@import "@fontsource/playfair-display/400.css";
-@import "@fontsource/playfair-display/500.css";
-@import "@fontsource/playfair-display/600.css";
-@import "@fontsource/playfair-display/700.css";
-@import "@fontsource/playfair-display/400-italic.css";
+@import "@fontsource/eb-garamond/400.css";
+@import "@fontsource/eb-garamond/500.css";
+@import "@fontsource/eb-garamond/600.css";
+@import "@fontsource/eb-garamond/700.css";
+@import "@fontsource/eb-garamond/400-italic.css";
 @import "@fontsource/cormorant-garamond/400.css";
 @import "@fontsource/cormorant-garamond/500.css";
 @import "@fontsource/cormorant-garamond/600.css";
@@ -18,59 +18,65 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Values are space-separated R G B channels (no `rgb()`/`#`) so Tailwind can compose them as
+   * `rgb(var(--color-x) / <alpha-value>)` in tailwind.config.ts — that's what makes opacity
+   * modifiers like `bg-ink/80` or `text-canvas/70` actually work. A plain hex string here would
+   * silently fail to produce any opacity-modified utility (no error, just a missing CSS rule).
+   */
   :root {
-    --color-canvas: #fbf9f5;
-    --color-surface: #f7f3ec;
-    --color-surface-raised: #ffffff;
-    --color-ink: #1c1a16;
-    --color-ink-muted: #6f6759;
-    --color-ink-faint: #a79e8d;
-    --color-border: #e4ddcf;
-    --color-border-strong: #d2c8b4;
-    --color-gold: #b08d3f;
-    --color-gold-hover: #96762f;
-    --color-gold-tint: #efe3c4;
-    --color-gold-line: #d8c48e;
-    --color-success: #4c7a5e;
-    --color-warning: #b4842e;
-    --color-danger: #a6432f;
+    --color-canvas: 251 249 245; /* #fbf9f5 */
+    --color-surface: 247 243 236; /* #f7f3ec */
+    --color-surface-raised: 255 255 255; /* #ffffff */
+    --color-ink: 28 26 22; /* #1c1a16 */
+    --color-ink-muted: 111 103 89; /* #6f6759 */
+    --color-ink-faint: 167 158 141; /* #a79e8d */
+    --color-border: 228 221 207; /* #e4ddcf */
+    --color-border-strong: 210 200 180; /* #d2c8b4 */
+    --color-gold: 176 141 63; /* #b08d3f */
+    --color-gold-hover: 150 118 47; /* #96762f */
+    --color-gold-tint: 239 227 196; /* #efe3c4 */
+    --color-gold-line: 216 196 142; /* #d8c48e */
+    --color-success: 76 122 94; /* #4c7a5e */
+    --color-warning: 180 132 46; /* #b4842e */
+    --color-danger: 166 67 47; /* #a6432f */
   }
 
   :root[data-theme="dark"] {
-    --color-canvas: #0e0d0b;
-    --color-surface: #161512;
-    --color-surface-raised: #1e1c18;
-    --color-ink: #f3efe6;
-    --color-ink-muted: #a79e8d;
-    --color-ink-faint: #6f6759;
-    --color-border: #2a2823;
-    --color-border-strong: #3a362e;
-    --color-gold: #d4b461;
-    --color-gold-hover: #e5c87e;
-    --color-gold-tint: #332c1c;
-    --color-gold-line: #57492a;
-    --color-success: #6fa383;
-    --color-warning: #d4a24e;
-    --color-danger: #c4614a;
+    --color-canvas: 14 13 11; /* #0e0d0b */
+    --color-surface: 22 21 18; /* #161512 */
+    --color-surface-raised: 30 28 24; /* #1e1c18 */
+    --color-ink: 243 239 230; /* #f3efe6 */
+    --color-ink-muted: 167 158 141; /* #a79e8d */
+    --color-ink-faint: 111 103 89; /* #6f6759 */
+    --color-border: 42 40 35; /* #2a2823 */
+    --color-border-strong: 58 54 46; /* #3a362e */
+    --color-gold: 212 180 97; /* #d4b461 */
+    --color-gold-hover: 229 200 126; /* #e5c87e */
+    --color-gold-tint: 51 44 28; /* #332c1c */
+    --color-gold-line: 87 73 42; /* #57492a */
+    --color-success: 111 163 131; /* #6fa383 */
+    --color-warning: 212 162 78; /* #d4a24e */
+    --color-danger: 196 97 74; /* #c4614a */
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --color-canvas: #0e0d0b;
-      --color-surface: #161512;
-      --color-surface-raised: #1e1c18;
-      --color-ink: #f3efe6;
-      --color-ink-muted: #a79e8d;
-      --color-ink-faint: #6f6759;
-      --color-border: #2a2823;
-      --color-border-strong: #3a362e;
-      --color-gold: #d4b461;
-      --color-gold-hover: #e5c87e;
-      --color-gold-tint: #332c1c;
-      --color-gold-line: #57492a;
-      --color-success: #6fa383;
-      --color-warning: #d4a24e;
-      --color-danger: #c4614a;
+      --color-canvas: 14 13 11; /* #0e0d0b */
+      --color-surface: 22 21 18; /* #161512 */
+      --color-surface-raised: 30 28 24; /* #1e1c18 */
+      --color-ink: 243 239 230; /* #f3efe6 */
+      --color-ink-muted: 167 158 141; /* #a79e8d */
+      --color-ink-faint: 111 103 89; /* #6f6759 */
+      --color-border: 42 40 35; /* #2a2823 */
+      --color-border-strong: 58 54 46; /* #3a362e */
+      --color-gold: 212 180 97; /* #d4b461 */
+      --color-gold-hover: 229 200 126; /* #e5c87e */
+      --color-gold-tint: 51 44 28; /* #332c1c */
+      --color-gold-line: 87 73 42; /* #57492a */
+      --color-success: 111 163 131; /* #6fa383 */
+      --color-warning: 212 162 78; /* #d4a24e */
+      --color-danger: 196 97 74; /* #c4614a */
     }
   }
 

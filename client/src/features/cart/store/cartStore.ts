@@ -49,7 +49,7 @@ export const useCartStore = create<CartState>()(
 
       clear: () => set({ items: [] }),
     }),
-    { name: "atelier-noir-cart" }
+    { name: "khadija-cart" }
   )
 );
 

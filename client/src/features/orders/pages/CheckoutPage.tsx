@@ -6,6 +6,7 @@ import { getApiError } from "@/lib/api/client";
 import { Button } from "@/components/ui/button";
 import { FloatingInput } from "@/components/ui/floating-input";
 import { formatMoney } from "@/lib/money";
+import { Reveal } from "@/components/motion/Reveal";
 import { useAuthStore } from "@/features/auth/store/authStore";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import { useValidatedCart } from "@/features/cart/hooks/useValidatedCart";
@@ -95,7 +96,7 @@ export default function CheckoutPage() {
       <form onSubmit={onSubmit} noValidate className="mt-10 grid gap-12 lg:grid-cols-3">
         <div className="space-y-10 lg:col-span-2">
           {status !== "authenticated" && (
-            <section>
+            <Reveal as="section">
               <h2 className="font-display text-heading-2 text-ink">Contact</h2>
               <div className="mt-4">
                 <FloatingInput
@@ -105,17 +106,17 @@ export default function CheckoutPage() {
                   {...register("guestEmail")}
                 />
               </div>
-            </section>
+            </Reveal>
           )}
 
-          <section>
+          <Reveal as="section" delay={0.08}>
             <h2 className="font-display text-heading-2 text-ink">Shipping address</h2>
             <div className="mt-4">
               <AddressFields register={register} errors={errors.shippingAddress} prefix="shippingAddress" />
             </div>
-          </section>
+          </Reveal>
 
-          <section>
+          <Reveal as="section" delay={0.16}>
             <label className="flex items-center gap-2 text-body-sm text-ink-muted">
               <input type="checkbox" className="h-4 w-4 rounded border-border-strong" {...register("useDifferentBilling")} />
               Use a different billing address
@@ -125,9 +126,9 @@ export default function CheckoutPage() {
                 <AddressFields register={register} errors={errors.billingAddress} prefix="billingAddress" />
               </div>
             )}
-          </section>
+          </Reveal>
 
-          <section>
+          <Reveal as="section" delay={0.24}>
             <label className="block font-mono text-label uppercase text-ink-muted" htmlFor="customerNote">
               Order note (optional)
             </label>
@@ -137,10 +138,10 @@ export default function CheckoutPage() {
               className="mt-2 w-full rounded border border-border-strong bg-canvas px-4 py-3 text-body text-ink outline-none focus:border-gold"
               {...register("customerNote")}
             />
-          </section>
+          </Reveal>
         </div>
 
-        <div className="rounded-lg bg-surface p-8 shadow-xs lg:col-span-1">
+        <Reveal delay={0.1} className="rounded-lg bg-surface p-8 shadow-xs lg:col-span-1">
           <h2 className="font-display text-heading-2 text-ink">Order summary</h2>
 
           <div className="mt-4 space-y-2 text-body-sm text-ink-muted">
@@ -194,7 +195,7 @@ export default function CheckoutPage() {
           >
             {isSubmitting ? "Placing order…" : "Place order"}
           </Button>
-        </div>
+        </Reveal>
       </form>
     </main>
   );

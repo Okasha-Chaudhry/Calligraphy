@@ -19,7 +19,7 @@ export function AuthLayout({
           to="/"
           className="mb-10 block text-center font-mono text-label uppercase tracking-[0.2em] text-ink-muted transition-colors duration-instant hover:text-gold"
         >
-          Atelier Noir
+          Khadija
         </Link>
         <div className="rounded-lg bg-surface-raised p-8 shadow-md sm:p-10">
           <h1 className="font-display text-heading-1 text-ink">{title}</h1>

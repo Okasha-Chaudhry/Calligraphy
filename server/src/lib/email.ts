@@ -43,7 +43,7 @@ export async function sendEmail(input: SendEmailInput): Promise<void> {
   }
 
   await client.sendMail({
-    from: env.EMAIL_FROM ?? "Atelier Noir <no-reply@ateliernoir.example>",
+    from: env.EMAIL_FROM ?? "Khadija <no-reply@khadija.example>",
     to: input.to,
     subject: input.subject,
     html: input.html,

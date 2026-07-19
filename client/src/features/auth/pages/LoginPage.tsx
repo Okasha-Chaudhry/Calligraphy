@@ -39,7 +39,7 @@ export default function LoginPage() {
   return (
     <AuthLayout
       title="Welcome back"
-      subtitle="Sign in to your Atelier Noir account."
+      subtitle="Sign in to your Khadija account."
       footer={
         <>
           New here?{" "}

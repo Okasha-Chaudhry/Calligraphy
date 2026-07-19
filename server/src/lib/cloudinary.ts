@@ -36,7 +36,7 @@ export function uploadImageBuffer(buffer: Buffer, folder: string): Promise<Uploa
 
   return new Promise((resolve, reject) => {
     const uploadStream = cloudinary.uploader.upload_stream(
-      { folder: `atelier-noir/${folder}`, resource_type: "image" },
+      { folder: `khadija/${folder}`, resource_type: "image" },
       (error, result) => {
         if (error || !result) {
           reject(new AppError("INTERNAL_ERROR", `Image upload failed: ${error?.message ?? "unknown error"}`));
