@@ -99,10 +99,10 @@ export function Header() {
 
           {status === "authenticated" && user && (
             <>
-              <span className="text-body-sm text-ink-muted">
+              <Link to="/account" className={NAV_LINK_CLASSES}>
                 Hi, {user.firstName}
                 {!user.isEmailVerified && <span className="ml-2 text-warning">(unverified)</span>}
-              </span>
+              </Link>
               <Button variant="outline" size="sm" onClick={handleLogout}>
                 Log out
               </Button>
@@ -162,10 +162,10 @@ export function Header() {
 
               {status === "authenticated" && user && (
                 <div className="py-3">
-                  <p className="text-body-sm text-ink-muted">
+                  <Link to="/account" className="block text-body-sm text-ink-muted hover:text-gold">
                     Hi, {user.firstName}
                     {!user.isEmailVerified && <span className="ml-2 text-warning">(unverified)</span>}
-                  </p>
+                  </Link>
                   <Button variant="outline" size="sm" className="mt-3" onClick={handleLogout}>
                     Log out
                   </Button>

@@ -14,11 +14,14 @@ export interface FloatingInputProps extends Omit<InputHTMLAttributes<HTMLInputEl
  * design (no `value` plumbing) so it works directly with react-hook-form's `register()`.
  */
 export const FloatingInput = forwardRef<HTMLInputElement, FloatingInputProps>(
-  ({ label, error, className, id, onFocus, onBlur, onChange, defaultValue, ...rest }, ref) => {
+  ({ label, error, className, id, onFocus, onBlur, onChange, defaultValue, value, ...rest }, ref) => {
     const generatedId = useId();
     const inputId = id ?? generatedId;
     const [focused, setFocused] = useState(false);
-    const [hasValue, setHasValue] = useState(Boolean(defaultValue));
+    // Covers both the uncontrolled register() case (defaultValue) and a controlled
+    // pre-filled field (value) — e.g. an edit form showing existing data — so the label
+    // floats correctly on first render either way, not just after the first keystroke.
+    const [hasValue, setHasValue] = useState(Boolean(defaultValue) || Boolean(value));
     const floated = focused || hasValue;
 
     return (
@@ -28,6 +31,7 @@ export const FloatingInput = forwardRef<HTMLInputElement, FloatingInputProps>(
             ref={ref}
             id={inputId}
             defaultValue={defaultValue}
+            value={value}
             onFocus={(e) => {
               setFocused(true);
               onFocus?.(e);

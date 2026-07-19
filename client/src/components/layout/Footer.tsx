@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Instagram, Facebook, Twitter } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { useAuthStore } from "@/features/auth/store/authStore";
 
 const SOCIAL_LINKS = [
   { icon: Instagram, label: "Instagram", href: "#" },
@@ -10,6 +11,7 @@ const SOCIAL_LINKS = [
 ];
 
 export function Footer() {
+  const { status, user } = useAuthStore();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -55,7 +57,7 @@ export function Footer() {
             <Link to="/cart" className="text-body-sm text-canvas/90 hover:text-gold">
               Cart
             </Link>
-            <Link to="/account/orders" className="text-body-sm text-canvas/90 hover:text-gold">
+            <Link to="/track-order" className="text-body-sm text-canvas/90 hover:text-gold">
               Track an order
             </Link>
           </nav>
@@ -64,12 +66,25 @@ export function Footer() {
         <div>
           <p className="font-mono text-label uppercase text-canvas/70">Account</p>
           <nav className="mt-4 flex flex-col gap-3">
-            <Link to="/login" className="text-body-sm text-canvas/90 hover:text-gold">
-              Sign in
-            </Link>
-            <Link to="/register" className="text-body-sm text-canvas/90 hover:text-gold">
-              Create account
-            </Link>
+            {status === "authenticated" && user ? (
+              <>
+                <Link to="/account" className="text-body-sm text-canvas/90 hover:text-gold">
+                  My account
+                </Link>
+                <Link to="/account/orders" className="text-body-sm text-canvas/90 hover:text-gold">
+                  My orders
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="text-body-sm text-canvas/90 hover:text-gold">
+                  Sign in
+                </Link>
+                <Link to="/register" className="text-body-sm text-canvas/90 hover:text-gold">
+                  Create account
+                </Link>
+              </>
+            )}
           </nav>
         </div>
 
