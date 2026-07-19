@@ -4,10 +4,12 @@ import { Button } from "@/components/ui/button";
 import { formatMoney } from "@/lib/money";
 import { DURATION, EASE_PREMIUM } from "@/lib/motion";
 import { Reveal } from "@/components/motion/Reveal";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useCartStore } from "../store/cartStore";
 import { useValidatedCart } from "../hooks/useValidatedCart";
 
 export default function CartPage() {
+  useDocumentTitle("Your Cart");
   const navigate = useNavigate();
   const items = useCartStore((s) => s.items);
   const setQuantity = useCartStore((s) => s.setQuantity);

@@ -1,9 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
 import { Reveal } from "@/components/motion/Reveal";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { OrderSummaryCard } from "../components/OrderSummaryCard";
 import type { Order } from "../api/orders.api";
 
 export default function OrderConfirmationPage() {
+  useDocumentTitle("Order Confirmed");
   const location = useLocation();
   const order = (location.state as { order?: Order } | null)?.order;
 

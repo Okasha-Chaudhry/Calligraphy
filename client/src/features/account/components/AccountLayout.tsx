@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 
 const TABS = [
   { to: "/account", label: "Profile", end: true },
@@ -8,6 +9,8 @@ const TABS = [
 ];
 
 export function AccountLayout() {
+  useDocumentTitle("My Account");
+
   return (
     <main className="container py-section-y-mobile lg:py-section-y-desktop">
       <h1 className="font-display text-display-2 text-ink">My Account</h1>

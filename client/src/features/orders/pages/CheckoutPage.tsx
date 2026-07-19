@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FloatingInput } from "@/components/ui/floating-input";
 import { formatMoney } from "@/lib/money";
 import { Reveal } from "@/components/motion/Reveal";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useAuthStore } from "@/features/auth/store/authStore";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import { useValidatedCart } from "@/features/cart/hooks/useValidatedCart";
@@ -18,6 +19,7 @@ import { StripePaymentStep } from "../components/StripePaymentStep";
 import { checkoutFormSchema, type CheckoutFormValues } from "../validation/checkout.schemas";
 
 export default function CheckoutPage() {
+  useDocumentTitle("Checkout");
   const navigate = useNavigate();
   const status = useAuthStore((s) => s.status);
   const items = useCartStore((s) => s.items);

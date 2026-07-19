@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/Reveal";
 import { RevealGroup } from "@/components/motion/RevealGroup";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useCategories, useCollections, useProducts } from "../hooks/useCatalog";
 import { ProductCard } from "../components/ProductCard";
 
@@ -21,6 +22,8 @@ export default function ProductListPage() {
   const sort = searchParams.get("sort") ?? undefined;
   const q = searchParams.get("q") ?? undefined;
   const [searchInput, setSearchInput] = useState(q ?? "");
+
+  useDocumentTitle("Shop the Gallery");
 
   const { data: categories } = useCategories();
   const { data: collections } = useCollections();

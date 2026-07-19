@@ -6,6 +6,7 @@ import { formatMoney } from "@/lib/money";
 import { DURATION, EASE_PREMIUM } from "@/lib/motion";
 import { Reveal } from "@/components/motion/Reveal";
 import { RevealGroup } from "@/components/motion/RevealGroup";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import { useProduct, useRelatedProducts } from "../hooks/useCatalog";
 import { ProductCard } from "../components/ProductCard";
@@ -42,6 +43,8 @@ export default function ProductDetailPage() {
   const [selected, setSelected] = useState<Record<string, string>>({});
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+
+  useDocumentTitle(product?.name ?? "Shop");
 
   const variantAxes = useMemo(() => {
     const axes = new Map<string, Set<string>>();

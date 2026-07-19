@@ -3,11 +3,13 @@ import { getApiError } from "@/lib/api/client";
 import { Button } from "@/components/ui/button";
 import { FloatingInput } from "@/components/ui/floating-input";
 import { Reveal } from "@/components/motion/Reveal";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { trackOrder } from "@/features/account/api/account.api";
 import { OrderSummaryCard } from "../components/OrderSummaryCard";
 import type { Order } from "../api/orders.api";
 
 export default function TrackOrderPage() {
+  useDocumentTitle("Track Your Order");
   const [orderNumber, setOrderNumber] = useState("");
   const [email, setEmail] = useState("");
   const [order, setOrder] = useState<Order | null>(null);
