@@ -16,6 +16,7 @@ const CartPage = lazy(() => import("../features/cart/pages/CartPage"));
 const CheckoutPage = lazy(() => import("../features/orders/pages/CheckoutPage"));
 const OrderConfirmationPage = lazy(() => import("../features/orders/pages/OrderConfirmationPage"));
 const AdminProductsPage = lazy(() => import("../features/admin/pages/AdminProductsPage"));
+const AdminCouponsPage = lazy(() => import("../features/admin/pages/AdminCouponsPage"));
 
 function RouteFallback() {
   return <div className="flex min-h-screen items-center justify-center bg-canvas text-ink-muted">Loading…</div>;
@@ -48,7 +49,10 @@ const router = createBrowserRouter([
       {
         path: "admin",
         element: <RequireRole roles={["admin", "superadmin"]} />,
-        children: [{ path: "products", element: withSuspense(AdminProductsPage) }],
+        children: [
+          { path: "products", element: withSuspense(AdminProductsPage) },
+          { path: "coupons", element: withSuspense(AdminCouponsPage) },
+        ],
       },
       { path: "*", element: withSuspense(NotFoundPlaceholder) },
     ],

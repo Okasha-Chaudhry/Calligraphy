@@ -66,9 +66,14 @@ export function Header() {
               Shop
             </Link>
             {status === "authenticated" && (user?.role === "admin" || user?.role === "superadmin") && (
-              <Link to="/admin/products" className={NAV_LINK_CLASSES}>
-                Admin
-              </Link>
+              <>
+                <Link to="/admin/products" className={NAV_LINK_CLASSES}>
+                  Admin
+                </Link>
+                <Link to="/admin/coupons" className={NAV_LINK_CLASSES}>
+                  Discounts
+                </Link>
+              </>
             )}
           </nav>
         </div>
