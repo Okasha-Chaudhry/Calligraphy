@@ -6,6 +6,7 @@ import { LoadingScreen } from "@/components/motion/LoadingScreen";
 import { PencilCursor } from "@/components/motion/PencilCursor";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { Header } from "./Header";
+import { Footer } from "./Footer";
 
 export function RootLayout() {
   const location = useLocation();
@@ -26,13 +27,16 @@ export function RootLayout() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="flex min-h-screen flex-col bg-canvas">
       <LoadingScreen />
       <PencilCursor />
       <Header />
-      <AnimatePresence mode="wait">
-        <PageTransition key={location.pathname}>{element}</PageTransition>
-      </AnimatePresence>
+      <div className="flex-1">
+        <AnimatePresence mode="wait">
+          <PageTransition key={location.pathname}>{element}</PageTransition>
+        </AnimatePresence>
+      </div>
+      <Footer />
     </div>
   );
 }
