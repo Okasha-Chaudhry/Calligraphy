@@ -22,6 +22,7 @@ import { couponsRouter } from "./modules/coupons/coupons.routes.js";
 import { couponsAdminRouter } from "./modules/coupons/coupons.admin.routes.js";
 import { ordersRouter } from "./modules/orders/orders.routes.js";
 import { ordersAdminRouter } from "./modules/orders/orders.admin.routes.js";
+import { uploadsRouter } from "./modules/uploads/uploads.routes.js";
 import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
@@ -66,9 +67,10 @@ export function createApp(): Express {
   app.use("/api/v1/admin/coupons", couponsAdminRouter);
   app.use("/api/v1/orders", ordersRouter);
   app.use("/api/v1/admin/orders", ordersAdminRouter);
+  app.use("/api/v1/uploads", uploadsRouter);
 
   // Remaining feature routers (payments/Stripe, reviews, gift cards, blog, custom
-  // orders, uploads, admin analytics, settings, contact) mount here in later Phase 1+ work.
+  // orders, admin analytics, settings, contact) mount here in later Phase 1+ work.
 
   app.use(notFound);
   app.use(errorHandler);

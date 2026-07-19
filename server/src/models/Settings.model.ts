@@ -41,7 +41,7 @@ const shippingRuleSchema = new Schema(
 
 const settingsSchema = new Schema(
   {
-    siteName: { type: String, required: true, default: "Atelier Noir" },
+    siteName: { type: String, required: true, default: "Khadija" },
     siteTagline: { type: String, default: "Handmade calligraphy art" },
     logo: {
       url: { type: String, default: "" },
@@ -67,13 +67,13 @@ const settingsSchema = new Schema(
       twitter: { type: String },
     },
     seoDefaults: {
-      metaTitle: { type: String, default: "Atelier Noir — Handmade Calligraphy Art" },
+      metaTitle: { type: String, default: "Khadija — Handmade Calligraphy Art" },
       metaDescription: { type: String, default: "" },
       ogImage: { type: String },
     },
     shippingRules: { type: [shippingRuleSchema], default: [] },
     taxRate: { type: Number, default: 0, min: 0, max: 100 },
-    currency: { type: String, default: "USD" },
+    currency: { type: String, default: "PKR" },
     maintenanceMode: { type: Boolean, default: false },
   },
   { timestamps: true }

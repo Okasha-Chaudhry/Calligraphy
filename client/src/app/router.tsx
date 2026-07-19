@@ -1,6 +1,7 @@
 import { lazy, Suspense, type JSX, type LazyExoticComponent } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { RootLayout } from "@/components/layout/RootLayout";
+import { RequireRole } from "@/components/layout/RequireRole";
 
 const HomePage = lazy(() => import("../features/home/pages/HomePage"));
 const NotFoundPlaceholder = lazy(() => import("../features/misc/pages/NotFoundPlaceholder"));
@@ -14,6 +15,7 @@ const ProductDetailPage = lazy(() => import("../features/catalog/pages/ProductDe
 const CartPage = lazy(() => import("../features/cart/pages/CartPage"));
 const CheckoutPage = lazy(() => import("../features/orders/pages/CheckoutPage"));
 const OrderConfirmationPage = lazy(() => import("../features/orders/pages/OrderConfirmationPage"));
+const AdminProductsPage = lazy(() => import("../features/admin/pages/AdminProductsPage"));
 
 function RouteFallback() {
   return <div className="flex min-h-screen items-center justify-center bg-canvas text-ink-muted">Loading…</div>;
@@ -43,6 +45,11 @@ const router = createBrowserRouter([
       { path: "cart", element: withSuspense(CartPage) },
       { path: "checkout", element: withSuspense(CheckoutPage) },
       { path: "order-confirmation", element: withSuspense(OrderConfirmationPage) },
+      {
+        path: "admin",
+        element: <RequireRole roles={["admin", "superadmin"]} />,
+        children: [{ path: "products", element: withSuspense(AdminProductsPage) }],
+      },
       { path: "*", element: withSuspense(NotFoundPlaceholder) },
     ],
   },

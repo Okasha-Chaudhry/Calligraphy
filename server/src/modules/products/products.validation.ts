@@ -58,7 +58,7 @@ export const createProductSchema = z.object({
   productType: z.enum(["original", "made_to_order", "print"]),
   price: z.coerce.number().int().min(0, "Price must be in cents (integer)"),
   compareAtPrice: z.coerce.number().int().min(0).optional(),
-  currency: z.string().trim().length(3).optional().default("USD"),
+  currency: z.string().trim().length(3).optional().default("PKR"),
   trackInventory: z.boolean().optional().default(true),
   stock: z.coerce.number().int().min(0).optional().default(0),
   optionGroups: z.array(optionGroupSchema).optional().default([]),

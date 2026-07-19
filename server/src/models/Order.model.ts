@@ -42,7 +42,7 @@ const orderSchema = new Schema(
       shippingFee: { type: Number, required: true, default: 0, min: 0 },
       tax: { type: Number, required: true, default: 0, min: 0 },
       total: { type: Number, required: true, min: 0 },
-      currency: { type: String, required: true, default: "USD" },
+      currency: { type: String, required: true, default: "PKR" },
     },
     coupon: {
       code: String,

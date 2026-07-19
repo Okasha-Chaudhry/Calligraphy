@@ -56,7 +56,7 @@ const productSchema = new Schema(
     },
     price: { type: Number, required: true, min: 0 },
     compareAtPrice: { type: Number, min: 0 },
-    currency: { type: String, default: "USD" },
+    currency: { type: String, default: "PKR" },
     trackInventory: { type: Boolean, default: true },
     stock: { type: Number, default: 0, min: 0 },
     optionGroups: { type: [optionGroupSchema], default: [] },

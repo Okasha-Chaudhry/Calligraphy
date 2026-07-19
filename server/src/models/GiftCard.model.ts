@@ -14,7 +14,7 @@ const giftCardSchema = new Schema(
     code: { type: String, required: true, unique: true, uppercase: true, trim: true },
     initialBalance: { type: Number, required: true, min: 0 },
     currentBalance: { type: Number, required: true, min: 0 },
-    currency: { type: String, required: true, default: "USD" },
+    currency: { type: String, required: true, default: "PKR" },
     purchasedBy: { type: Schema.Types.ObjectId, ref: "User" },
     recipientEmail: { type: String, required: true, trim: true, lowercase: true },
     recipientName: { type: String, trim: true },

@@ -87,7 +87,7 @@ const userSchema = new Schema<UserAttrs, UserModel, UserMethods>(
     preferences: {
       newsletterOptIn: { type: Boolean, default: false },
       theme: { type: String, enum: ["light", "dark", "system"], default: "system" },
-      currency: { type: String, default: "USD" },
+      currency: { type: String, default: "PKR" },
     },
     isActive: { type: Boolean, default: true },
     lastLoginAt: { type: Date },
